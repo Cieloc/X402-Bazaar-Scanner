@@ -84,7 +84,8 @@ export async function fetchAndSyncX402Services(): Promise<SyncResult> {
         });
 
       if (error) {
-        console.error('Error syncing service:', error);
+        console.error('Error syncing service:', resourceUrl, error);
+        console.error('Service data:', serviceData);
       } else {
         syncedCount++;
       }
