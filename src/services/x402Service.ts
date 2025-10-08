@@ -35,7 +35,9 @@ export async function fetchAndSyncX402Services(): Promise<SyncResult> {
     console.log('API Response:', data);
 
     let services = [];
-    if (Array.isArray(data)) {
+    if (data.items && Array.isArray(data.items)) {
+      services = data.items;
+    } else if (Array.isArray(data)) {
       services = data;
     } else if (data.resources && Array.isArray(data.resources)) {
       services = data.resources;
@@ -49,18 +51,26 @@ export async function fetchAndSyncX402Services(): Promise<SyncResult> {
 
     let syncedCount = 0;
     for (const service of services) {
+      const accepts = service.accepts?.[0] || {};
+      const resourceUrl = service.resource || service.url || service.resource_url || '';
+      const inputSchema = accepts.outputSchema?.input || service.input_schema || service.schema?.input || {};
+      const outputSchema = accepts.outputSchema?.output || service.output_schema || service.schema?.output || {};
+
+      const method = inputSchema.method || 'GET';
+      const supportedMethods = Array.isArray(method) ? method : [method];
+
       const serviceData = {
-        resource_url: service.url || service.resource_url || '',
-        name: service.name || service.title || extractNameFromUrl(service.url),
-        description: service.description || '',
+        resource_url: resourceUrl,
+        name: service.name || service.title || extractNameFromUrl(resourceUrl),
+        description: accepts.description || service.description || '',
         category: service.category || categorizeService(service),
-        accepted_assets: service.accepted_assets || service.payment?.accepted_assets || [],
-        max_payment_amount: service.max_payment_amount || service.payment?.max_amount || '',
-        payment_timeout: service.payment_timeout || service.payment?.timeout || 0,
-        network: service.network || 'base',
-        supported_methods: service.supported_methods || service.methods || ['GET'],
-        input_schema: service.input_schema || service.schema?.input || {},
-        output_schema: service.output_schema || service.schema?.output || {},
+        accepted_assets: accepts.asset ? [accepts.asset] : (service.accepted_assets || service.payment?.accepted_assets || []),
+        max_payment_amount: accepts.maxAmountRequired || service.max_payment_amount || service.payment?.max_amount || '',
+        payment_timeout: accepts.maxTimeoutSeconds || service.payment_timeout || service.payment?.timeout || 0,
+        network: accepts.network || service.network || 'base',
+        supported_methods: supportedMethods,
+        input_schema: inputSchema,
+        output_schema: outputSchema,
         metadata: service.metadata || {},
         last_synced_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
