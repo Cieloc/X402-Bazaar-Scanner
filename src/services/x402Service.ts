@@ -1,4 +1,26 @@
 import { supabase } from '../lib/supabase';
+  {
+    id: 'bug-bounty-intelligence',
+    name: 'Bug Bounty Intelligence',
+    description: 'Smart contract security analysis trained on 27,681 real accepted findings from Sherlock and Code4rena',
+    endpoint: 'https://wazir-x402.duckdns.org/api/bug-intel',
+    network: 'eip155:8453',
+    networkName: 'Base mainnet',
+    tokenAddress: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    tokenSymbol: 'USDC',
+    priceAmount: '5000000',
+    priceFormatted: '5',
+    priceDecimals: 6,
+    category: 'AI Security / Developer Tools',
+    payToAddress: '0xdffcC75a674257be6FE1b5549FE52e8f8a6A3A5A',
+    freeTierEndpoint: 'https://wazir-x402.duckdns.org/api/vulnerability-patterns',
+    freeTierDescription: 'Returns historical vulnerability acceptance rates without payment',
+    x402Compliance: {
+      discovery: 'GET /api/bug-intel returns HTTP 402 with X-Payment-Info header',
+      payment: 'POST with valid x402 payment header triggers the security scan',
+    },
+    tags: ['security', 'smart-contracts', 'audit', 'ai'],
+  },
 
 const EDGE_FUNCTION_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/fetch-x402-services`;
 
