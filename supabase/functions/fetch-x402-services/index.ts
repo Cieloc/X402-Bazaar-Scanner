@@ -1,4 +1,20 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+  {
+    id: 'bug-bounty-intelligence',
+    name: 'Bug Bounty Intelligence',
+    description: 'Smart contract security analysis trained on 27,681 real accepted findings from Sherlock and Code4rena',
+    endpoint: 'https://wazir-x402.duckdns.org/api/bug-intel',
+    network: 'eip155:8453',
+    token: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    tokenSymbol: 'USDC',
+    price: '5000000',
+    priceDecimals: 6,
+    category: 'AI Security / Developer Tools',
+    wallet: '0xdffcC75a674257be6FE1b5549FE52e8f8a6A3A5A',
+    freeTierEndpoint: 'https://wazir-x402.duckdns.org/api/vulnerability-patterns',
+    mcpServer: 'https://github.com/holistis/bug-bounty-intelligence-mcp',
+    x402Verified: true,
+  },
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
